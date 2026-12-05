@@ -41,5 +41,6 @@ public enum ConversationStage
 {
     New,
     WaitingForLeadInfo,
-    Completed
+    Completed,
+    WaitingForClarification
 }

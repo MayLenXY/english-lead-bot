@@ -17,11 +17,12 @@ public sealed class GroqLeadAnalyzer(
     ILogger<GroqLeadAnalyzer> logger) : ILeadAnalyzer
 {
     private const string AnalysisInstruction = """
-        Ты анализируешь одно обезличенное сообщение потенциального ученика английского.
+        Ты разбираешь ответы потенциального ученика английского. В тексте могут быть первое сообщение и уточнение.
         Верни только JSON-объект со свойствами: statedLevel, estimatedLevel, experience, goal, notes, missingFields, reply.
         Значения statedLevel, estimatedLevel, experience, goal, notes и reply — строка или null.
-        missingFields — массив строк из: statedLevel, experience, goal.
-        Не выдумывай факты. Сохраняй русский язык. reply оставь null: пользователю отправляется заранее согласованное сообщение.
+        В statedLevel запиши уровень, только если его назвал сам ученик. В experience запиши опыт, если он описан, включая явное отсутствие опыта.
+        В goal запиши цель ученика. Для отсутствующих сведений верни null и перечисли их ключи в missingFields (statedLevel, experience, goal).
+        Если уточнение меняет ответ, используй более свежие сведения. Не додумывай факты. Пиши по-русски. estimatedLevel и reply оставь null.
         """;
 
     private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
