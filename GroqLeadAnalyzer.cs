@@ -8,7 +8,7 @@ namespace EnglishLeadBot;
 public sealed class GroqOptions
 {
     public string ApiKey { get; set; } = "";
-    public string Model { get; set; } = "qwen/qwen3.6-27b";
+    public string Model { get; set; } = "qwen/qwen3.8-27b";
 }
 
 public sealed class GroqLeadAnalyzer(
@@ -55,7 +55,7 @@ public sealed class GroqLeadAnalyzer(
             using var response = await httpClient.SendAsync(request, cancellationToken);
             if (!response.IsSuccessStatusCode)
             {
-                logger.LogWarning("Groq returned HTTP {StatusCode}; lead analysis was skipped", (int)response.StatusCode);
+                logger.LogWarning("Groq model {Model} returned HTTP {StatusCode}; lead analysis was skipped", options.Value.Model, (int)response.StatusCode);
                 return new LeadAnalysisResult();
             }
 
