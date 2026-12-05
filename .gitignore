@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+*.user
+appsettings.Local.json
+secrets.json
+*.db
+*.db-*
